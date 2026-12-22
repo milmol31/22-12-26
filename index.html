@@ -718,15 +718,15 @@
 
         <!-- Matahari -->
         <div class="sun">
-          <img src="assets/sun.png" alt="Cute smiling sun">
+          <img src="sun.png" alt="Cute smiling sun">
         </div>
 
         <!-- Awan -->
         <div class="cloud cloud-one">
-          <img src="assets/cloud.png" alt="Cute cloud">
+          <img src="cloud.png" alt="Cute cloud">
         </div>
         <div class="cloud cloud-two">
-          <img src="assets/cloud.png" alt="Cute cloud">
+          <img src="cloud.png" alt="Cute cloud">
         </div>
 
         <!-- Konten utama -->
@@ -743,10 +743,10 @@
         <!-- Rumah dan taman -->
         <div class="garden">
             <div class="house">
-              <img src="assets/house.png" alt="Little cottage">
+              <img src="house.png" alt="Little cottage">
             </div>
             <div class="butterfly">
-              <img src="assets/butterfly-pink.png" alt="Pink butterfly">
+              <img src="butterfly-pink.png" alt="Pink butterfly">
             </div>
             <div class="garden-flower flower-one">🌼</div>
             <div class="garden-flower flower-two">🌷</div>
@@ -774,23 +774,23 @@
         <div class="flower-container">
 
           <button class="flower-btn" onclick="tapFlower(this)">
-            <img src="assets/tulip.png" alt="Tulip">
+            <img src="tulip.png" alt="Tulip">
           </button>
 
           <button class="flower-btn" onclick="tapFlower(this)">
-            <img src="assets/daisy.png" alt="Daisy">
+            <img src="daisy.png" alt="Daisy">
           </button>
 
           <button class="flower-btn" onclick="tapFlower(this)">
-            <img src="assets/sunflower.png" alt="Sunflower">
+            <img src="sunflower.png" alt="Sunflower">
           </button>
 
           <button class="flower-btn" onclick="tapFlower(this)">
-            <img src="assets/pink-flower.png" alt="Pink flower">
+            <img src="pink-flower.png" alt="Pink flower">
           </button>
 
           <button class="flower-btn" onclick="tapFlower(this)">
-            <img src="assets/small-flowers.png" alt="Little flowers">
+            <img src="small-flowers.png" alt="Little flowers">
           </button>
 
 </div>
@@ -818,7 +818,7 @@
     <section id="gift" class="page">
 
       <div class="gift-sparkle">
-        <img src="assets/sparkles.png" alt="Sparkles">
+        <img src="sparkles.png" alt="Sparkles">
       </div>
 
       <h1>A gift</h1>
@@ -830,7 +830,7 @@
       <div class="gift-area">
 
         <button id="giftBox" onclick="openGift()">
-          <img src="assets/gift.png" alt="A cute pink gift">
+          <img src="gift.png" alt="A cute pink gift">
         </button>
 
         <p id="giftText">
@@ -840,8 +840,8 @@
       </div>
 
       <div class="gift-decoration">
-        <img src="assets/teddy.png" alt="Cute teddy bear">
-        <img src="assets/bow.png" alt="Pink bow">
+        <img src="teddy.png" alt="Cute teddy bear">
+        <img src="bow.png" alt="Pink bow">
       </div>
 
       <button id="nextToLetter"
@@ -856,9 +856,9 @@
     <section id="letter" class="page">
 
       <div class="letter-decoration">
-        <img src="assets/tulip.png" alt="Pink tulip">
-        <img src="assets/sparkles.png" alt="Sparkles">
-        <img src="assets/daisy.png" alt="Daisy">
+        <img src="tulip.png" alt="Pink tulip">
+        <img src="sparkles.png" alt="Sparkles">
+        <img src="daisy.png" alt="Daisy">
       </div>
 
       <h1>A Letter for You 💌</h1>
@@ -903,7 +903,7 @@
           id="envelopeButton"
           onclick="openLetter()">
 
-          <img src="assets/envelope.png" alt="Cute pink envelope">
+          <img src="envelope.png" alt="Cute pink envelope">
 
         </button>
 
@@ -942,11 +942,11 @@
   function tapFlower(button) {
 
     const flowers = [
-      'assets/tulip.png',
-      'assets/sunflower.png',
-      'assets/daisy.png',
-      'assets/pink-flower.png',
-      'assets/small-flowers.png'
+      'tulip.png',
+      'sunflower.png',
+      'daisy.png',
+      'pink-flower.png',
+      'small-flowers.png'
     ];
 
     const messages = [
@@ -982,7 +982,7 @@
   const gift = document.getElementById('giftBox');
 
   // Mengubah gambar hadiah menjadi pita
-  gift.querySelector('img').src = 'assets/bow.png';
+  gift.querySelector('img').src = 'bow.png';
 
   // Menambahkan animasi
   gift.classList.add('opened');
