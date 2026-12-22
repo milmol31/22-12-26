@@ -1,0 +1,1011 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <title>22-12-26</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: #fff5e9;
+    color: #604b55;
+  }
+
+  .page {
+    display: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 40px 22px;
+    text-align: center;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    overflow: hidden;
+  }
+
+  .page.active {
+    display: flex;
+    animation: appear 0.5s ease;
+  }
+
+  #welcome {
+    background: #bce8f8;
+  }
+
+  #explore {
+    background: #c8edbd;
+  }
+
+  #gift {
+    background: #ffe0e8;
+  }
+
+  #letter {
+    background: #fff0c7;
+  }
+
+  h1 {
+    font-size: clamp(30px, 9vw, 48px);
+    color: #ed7194;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  p {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  button {
+    border: 3px solid white;
+    background: #f28ba7;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #d76b89;
+    transition: transform 0.2s;
+  }
+
+  button:active {
+    transform: translateY(4px);
+    box-shadow: none;
+  }
+
+  #explore button:not(:last-child) {
+    font-size: 45px;
+    padding: 10px;
+    background: white;
+    box-shadow: none;
+  }
+
+  #giftBox {
+    font-size: 100px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    animation: bounce 1.5s infinite;
+  }
+
+  #letterContent {
+    background: white;
+    padding: 25px;
+    border: 3px solid #f5a2b5;
+    border-radius: 18px;
+    max-width: 380px;
+    animation: appear 0.8s ease;
+  }
+
+  #letterContent p {
+    font-size: 16px;
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+/* WELCOME DECORATION */
+
+#welcome {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    #aee3f5 0%,
+    #d5f0fa 75%,
+    #c8edbd 75%,
+    #c8edbd 100%
+  );
+}
+
+/* Matahari */
+.sun {
+  position: absolute;
+  top: 35px;
+  right: 35px;
+  font-size: 65px;
+  animation: sunshine 3s ease-in-out infinite;
+}
+
+/* Awan */
+.cloud {
+  position: absolute;
+  font-size: 55px;
+  opacity: 0.9;
+}
+
+.cloud-one {
+  top: 100px;
+  left: 25px;
+}
+
+.cloud-two {
+  top: 180px;
+  right: 25px;
+}
+
+/* Konten utama */
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 90px;
+}
+
+.welcome-decoration {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+#welcome h1 {
+  color: #ed7194;
+  text-shadow: 2px 3px white;
+}
+
+/* Taman */
+.garden {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  overflow: visible;
+}
+
+.house {
+  position: relative;
+  z-index: 2;
+  margin-bottom: -5px;
+  animation: house-bounce 3s ease-in-out infinite;
+}
+
+.house img {
+  display: block;
+  width: 120px;
+  height: auto;
+}
+
+.flowers {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 8px;
+  background: #a6d994;
+  font-size: 25px;
+  letter-spacing: 5px;
+}
+/* Animasi */
+@keyframes sunshine {
+  0%, 100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(10deg) scale(1.1);
+  }
+}
+
+@keyframes house-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+
+.butterfly {
+  position: absolute;
+  top: 0;
+  left: 15%;
+  font-size: 30px;
+  animation: fly 4s ease-in-out infinite;
+}
+
+.garden-flower {
+  position: absolute;
+  font-size: 28px;
+  bottom: 35px;
+  z-index: 2;
+}
+
+.flower-one {
+  left: 12%;
+}
+
+.flower-two {
+  right: 15%;
+  bottom: 55px;
+}
+
+.flower-three {
+  right: 8%;
+}
+
+@keyframes fly {
+  0%, 100% {
+    transform: translate(0, 0) rotate(-10deg);
+  }
+  50% {
+    transform: translate(45px, -30px) rotate(15deg);
+  }
+}
+
+/* EXPLORE GARDEN */
+
+#explore {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    #c8edbd 0%,
+    #e0f5d8 75%,
+    #a6d994 75%,
+    #a6d994 100%
+  );
+}
+
+.explore-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+#explore h1 {
+  font-size: clamp(30px, 8vw, 45px);
+}
+
+.flower-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  max-width: 400px;
+  margin: 25px auto;
+}
+
+.flower-btn {
+  width: 75px;
+  height: 75px;
+  border: 3px solid white;
+  border-radius: 22px;
+  background: white;
+  font-size: 38px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #b5dba8;
+  transition: transform 0.2s;
+}
+
+.flower-btn:active {
+  transform: scale(0.85);
+}
+
+.flower-btn img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+}
+
+#flowerMessage {
+  min-height: 55px;
+  font-weight: bold;
+  color: #e66f91;
+  padding: 5px;
+}
+
+.explore-sun {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  font-size: 45px;
+}
+
+.explore-butterfly {
+  position: absolute;
+  top: 25%;
+  left: 10%;
+  font-size: 35px;
+  animation: fly 4s ease-in-out infinite;
+}
+
+.explore-grass {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 12px;
+  font-size: 25px;
+  background: #a6d994;
+  letter-spacing: 5px;
+}
+
+/* GIFT PAGE */
+
+#gift {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    #ffe0e8,
+    #fff0f4,
+    #ffd5e2
+  );
+}
+
+#gift h1 {
+  max-width: 550px;
+}
+
+.gift-subtitle {
+  margin-top: 0;
+}
+
+.gift-area {
+  background: rgba(255,255,255,0.6);
+  border: 3px dashed #f5a2b5;
+  border-radius: 30px;
+  padding: 30px 20px;
+  width: min(90%, 380px);
+  margin: 0 auto;
+}
+
+/* Posisi kotak hadiah */
+#giftBox {
+  padding: 0;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px auto 0;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  animation: giftBounce 1.5s infinite;
+}
+
+/* Gambar kotak hadiah */
+#giftBox img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+/* Animasi ketika hadiah dibuka */
+#giftBox.opened {
+  animation: giftOpen 0.5s ease;
+}
+
+#giftText {
+  color: #e66f91;
+  font-weight: bold;
+  min-height: 50px;
+}
+
+/* Dekorasi boneka dan pita */
+.gift-decoration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.gift-decoration img {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+}
+
+/* Sparkle */
+.gift-sparkle {
+  position: absolute;
+  top: 50px;
+  right: 40px;
+  animation: sparkle 2s infinite;
+}
+
+.gift-sparkle img {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+}
+
+/* Animasi */
+@keyframes giftBounce {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-12px) rotate(5deg);
+  }
+}
+
+@keyframes giftOpen {
+  0% {
+    transform: scale(0.7) rotate(-15deg);
+  }
+  60% {
+    transform: scale(1.2) rotate(10deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    transform: scale(1) rotate(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.3) rotate(20deg);
+    opacity: 1;
+  }
+}
+
+/* FINAL LETTER PAGE */
+
+#letter {
+  background: #fff0c7;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.letter-decoration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.letter-decoration img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+#letter h1 {
+  font-size: clamp(28px, 7vw, 42px);
+}
+
+/* Area amplop dan surat */
+
+.mail-scene {
+  position: relative;
+  width: 300px;
+  height: 340px;
+  margin: 10px auto;
+}
+
+/* Kertas surat */
+
+.letter-paper {
+  position: absolute;
+  width: 260px;
+  height: 250px;
+  left: 20px;
+  bottom: 30px;
+
+  padding: 20px;
+  background: #fffdf8;
+  border: 2px solid #f5a2b5;
+  border-radius: 10px;
+
+  z-index: 1;
+
+  transform: translateY(80px);
+  opacity: 0;
+
+  transition: all 1s ease;
+  overflow-y: auto;
+}
+
+.letter-paper h2 {
+  color: #ed7194;
+  font-size: 21px;
+}
+
+.letter-paper p {
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.letter-sign {
+  text-align: right;
+  color: #ed7194;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.7;
+}
+
+/* Amplop ilustrasi */
+
+.envelope-button {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+
+  width: 300px;
+  height: 190px;
+
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  z-index: 3;
+}
+
+.envelope-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+
+  transition: transform 0.4s ease;
+}
+
+/* Efek hover */
+
+.envelope-button:hover img {
+  transform: scale(1.05);
+}
+
+/* Ketika surat dibuka */
+
+.mail-scene.open .letter-paper {
+  transform: translateY(-90px);
+  opacity: 1;
+  z-index: 6;
+}
+
+.mail-scene.open .envelope-button {
+  pointer-events: none;
+}
+
+.mail-scene.open .envelope-button img {
+  transform: scale(0.95);
+}
+
+#letterHint {
+  color: #e66f91;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media screen and (max-width: 480px) {
+
+  .page {
+    padding: 30px 18px;
+    gap: 14px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  p {
+    font-size: 15px;
+  }
+
+  .sun {
+    font-size: 48px;
+    top: 25px;
+    right: 20px;
+  }
+
+  .cloud {
+    font-size: 40px;
+  }
+
+  .house {
+    font-size: 70px;
+  }
+
+  .flowers {
+    font-size: 20px;
+    letter-spacing: 2px;
+  }
+
+  .flower-container {
+    gap: 12px;
+  }
+
+  .flower-btn {
+    width: 65px;
+    height: 65px;
+    font-size: 32px;
+  }
+
+  #giftBox {
+    font-size: 90px;
+  }
+
+  .mail-scene {
+    transform: scale(0.9);
+    transform-origin: top center;
+    margin-bottom: -30px;
+  }
+
+}
+.sun img {
+  width: 120px;
+  height: auto;
+}
+
+.cloud img {
+  width: 150px;
+  height: auto;
+}
+
+.house img {
+  width: 120px;
+  height: auto;
+}
+
+.butterfly img {
+  width: 65px;
+  height: auto;
+}
+</style>
+
+</head>
+<body>
+
+  <main id="app">
+
+    
+    <section id="welcome" class="page active">
+
+        <!-- Matahari -->
+        <div class="sun">
+          <img src="assets/sun.png" alt="Cute smiling sun">
+        </div>
+
+        <!-- Awan -->
+        <div class="cloud cloud-one">
+          <img src="assets/cloud.png" alt="Cute cloud">
+        </div>
+        <div class="cloud cloud-two">
+          <img src="assets/cloud.png" alt="Cute cloud">
+        </div>
+
+        <!-- Konten utama -->
+        <div class="welcome-content">
+            <div class="welcome-decoration">🌷 🌼 🌷</div>
+
+            <h1>Selamat Hari Ibu, Bun</h1>
+
+            <button onclick="showPage('explore')"> 
+                Open
+            </button>
+        </div>
+
+        <!-- Rumah dan taman -->
+        <div class="garden">
+            <div class="house">
+              <img src="assets/house.png" alt="Little cottage">
+            </div>
+            <div class="butterfly">
+              <img src="assets/butterfly-pink.png" alt="Pink butterfly">
+            </div>
+            <div class="garden-flower flower-one">🌼</div>
+            <div class="garden-flower flower-two">🌷</div>
+            <div class="garden-flower flower-three">🌻</div>
+
+            <div class="flowers">🌷 🌼 🌻 🌸 🌼 🌷</div>
+        </div>
+
+    </section>
+
+
+    <section id="explore" class="page">
+
+        <!-- Dekorasi -->
+        <div class="explore-sun">☀️</div>
+        <div class="explore-butterfly">🦋</div>
+
+        <!-- Judul -->
+        <div class="explore-content">
+            <h1>For you 🌼</h1>
+
+            <p>Tap the flowers 3x</p>
+
+        <!-- Bunga interaktif -->
+        <div class="flower-container">
+
+          <button class="flower-btn" onclick="tapFlower(this)">
+            <img src="assets/tulip.png" alt="Tulip">
+          </button>
+
+          <button class="flower-btn" onclick="tapFlower(this)">
+            <img src="assets/daisy.png" alt="Daisy">
+          </button>
+
+          <button class="flower-btn" onclick="tapFlower(this)">
+            <img src="assets/sunflower.png" alt="Sunflower">
+          </button>
+
+          <button class="flower-btn" onclick="tapFlower(this)">
+            <img src="assets/pink-flower.png" alt="Pink flower">
+          </button>
+
+          <button class="flower-btn" onclick="tapFlower(this)">
+            <img src="assets/small-flowers.png" alt="Little flowers">
+          </button>
+
+</div>
+
+        <!-- Pesan interaktif -->
+        <p id="flowerMessage">
+          Let's make this garden bloom! 💗
+        </p>
+
+        <!-- Tombol selanjutnya -->
+        <button id="exploreNext"
+          onclick="showPage('gift')"
+          hidden>
+          Next →
+        </button>
+
+        </div>
+
+        <div class="explore-grass">
+          🌱 🌷 🌿 🌼 🌱 🌻 🌿 🌷 🌱
+        </div>
+
+    </section>
+
+    <section id="gift" class="page">
+
+      <div class="gift-sparkle">
+        <img src="assets/sparkles.png" alt="Sparkles">
+      </div>
+
+      <h1>A gift</h1>
+
+      <p class="gift-subtitle">
+        Something special is waiting inside...
+      </p>
+
+      <div class="gift-area">
+
+        <button id="giftBox" onclick="openGift()">
+          <img src="assets/gift.png" alt="A cute pink gift">
+        </button>
+
+        <p id="giftText">
+          Tap the gift to open it! 💗
+        </p>
+
+      </div>
+
+      <div class="gift-decoration">
+        <img src="assets/teddy.png" alt="Cute teddy bear">
+        <img src="assets/bow.png" alt="Pink bow">
+      </div>
+
+      <button id="nextToLetter"
+        hidden
+        onclick="showPage('letter')">
+        Read your letter 💌
+      </button>
+
+    </section>
+
+    
+    <section id="letter" class="page">
+
+      <div class="letter-decoration">
+        <img src="assets/tulip.png" alt="Pink tulip">
+        <img src="assets/sparkles.png" alt="Sparkles">
+        <img src="assets/daisy.png" alt="Daisy">
+      </div>
+
+      <h1>A Letter for You 💌</h1>
+
+      <p>Tolong dibaca ya bun...</p>
+
+      <!-- Area amplop dan surat -->
+      <div class="mail-scene" id="mailScene">
+
+        <!-- Kertas surat -->
+        <div class="letter-paper" id="letterPaper">
+
+          <h2>Untuk Bunda Tersayang</h2>
+
+          <p>Selamat hari ibu, bun</p>
+
+          <p>
+            Terima kasih buat segalanya bun. Buat setiap pengorbanan,
+            keringat, darah, dan air mata yang dicurahkan untuk Amel
+            sampai saat ini. Buat selalu maafin dan tetep peduli 
+            meskipun berkali-kali Amel sakiti. Juga buat semua hal yang
+            ga bakal bisa Amel sebutin satu-satu.
+          </p>
+
+          <p>
+            Amel juga mau minta maaf buat semua perbuatan dan perkataan Amel
+            yang masih mengganjal di hati bunda meskipun ga bunda omongin.
+            Maaf juga cuma bisa bikin kayak gini dan telat, amel beneran ga bermaksud 
+            sama sekali. Setelah UAS jadi lupa tanggal-tanggal.
+          </p>
+
+          <p>Sayang bunda banyak-banyak ❤️</p>
+
+          <div class="letter-sign">
+            💕
+          </div>
+
+        </div>
+
+        <!-- Amplop -->
+        <button class="envelope-button"
+          id="envelopeButton"
+          onclick="openLetter()">
+
+          <img src="assets/envelope.png" alt="Cute pink envelope">
+
+        </button>
+
+      </div>
+
+      <p id="letterHint">
+        Tap the envelope to open your letter!
+      </p>
+
+      <button onclick="showPage('welcome')">
+        Back to start ↻
+      </button>
+
+    </section>
+
+
+  </main>
+<script>
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(page => {
+      page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+  }
+
+  function changeFlower(button) {
+    const flowers = ['🌷', '🌻', '🌼', '🌸', '💐'];
+    const random = Math.floor(Math.random() * flowers.length);
+    button.innerText = flowers[random];
+  }
+
+
+  let flowerCount = 0;
+
+  function tapFlower(button) {
+
+    const flowers = [
+      'assets/tulip.png',
+      'assets/sunflower.png',
+      'assets/daisy.png',
+      'assets/pink-flower.png',
+      'assets/small-flowers.png'
+    ];
+
+    const messages = [
+      "A little flower for you 🌷",
+      "Sending you a little sunshine ☀️",
+      "A little flower for you 🌷",
+      "Sending you a little sunshine ☀️",
+      "You deserve all the pretty flowers🌸",
+    ];
+
+    const random = Math.floor(Math.random() * flowers.length);
+
+    // Mengganti ilustrasi bunga
+    button.querySelector('img').src = flowers[random];
+
+    // Mengubah pesan
+    document.getElementById('flowerMessage').innerText =
+      messages[random];
+
+    flowerCount++;
+
+    if (flowerCount >= 3) {
+      document.getElementById('exploreNext').hidden = false;
+
+      document.getElementById('flowerMessage').innerText =
+        "Yay! The garden is blooming! 🌷";
+    }
+  }
+
+  
+  function openGift() {
+
+  const gift = document.getElementById('giftBox');
+
+  // Mengubah gambar hadiah menjadi pita
+  gift.querySelector('img').src = 'assets/bow.png';
+
+  // Menambahkan animasi
+  gift.classList.add('opened');
+
+  // Mengubah pesan
+  document.getElementById('giftText').innerText =
+    'Semoga suka 💗';
+
+  // Memunculkan tombol surat
+  document.getElementById('nextToLetter').hidden = false;
+
+  // Menghentikan animasi hadiah
+  gift.style.animation = 'none';
+}
+
+  function openLetter() {
+  document.getElementById('mailScene').classList.add('open');
+
+  document.getElementById('letterHint').innerText =
+    'made with love';
+}
+
+</script>
+
+</body>
+</html>
